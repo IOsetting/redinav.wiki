@@ -40,5 +40,26 @@ $ git submodule status
 ## Restore the workspace
 In case you made any changes to the project folder, you can use following commands to revert it back to its original stat
 ```shell
+# Remove all files from staged list
+git restore --staged <file_path>
+# Restore all files to the last commit
+git checkout -- .
+# Reset the tracked files
+git reset --hard
+# Remove all untracked files
+git clean -xfdf
 ```
-
+If you have initialized some submodules and want to restore it back to empty stat, use the following commands
+```shell
+#1 Remove the submodule entry from .git/config:
+git submodule deinit -f path/to/submodule
+#2 Remove the submodule repository from the superproject's .git/modules directory:
+rm -rf .git/modules/path/to/submodule
+#3 Remove the submodule directory located at path/to/submodule:
+git rm -f path/to/submodule
+# Unstage the changes
+git restore --staged .gitmodules
+git restore --staged path/to/submodule
+# Restore to last commit
+git checkout -- .
+```
